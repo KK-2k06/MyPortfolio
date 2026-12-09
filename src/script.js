@@ -12,6 +12,146 @@ initSkillsLoop();
 import { initVariableProximity } from "./variable-proximity.js";
 initVariableProximity();
 
+import { initTechText } from "./tech-text.js";
+
+const contactTechTextEl = document.getElementById("contact-tech-text");
+if (contactTechTextEl) {
+    const getEdgePadding = () => (window.innerWidth < 1024 ? 14 : 22);
+    const techText = initTechText(contactTechTextEl, {
+        text: "Let's Build Something",
+        fontFamily: "'Outfit', sans-serif",
+        fontWeight: 600,
+        fontSize: 220,
+        letterSpacing: -0.05,
+        align: "left",
+        edgePadding: getEdgePadding(),
+        color: "#e8e8e8",
+        accentColor: "#4ade80",
+        reveal: "letter",
+        dashLength: 4,
+        dashGap: 2,
+        specks: 15,
+        intro: "none",
+        introDuration: 2,
+        clickKick: true,
+        guides: false,
+    });
+    window.addEventListener("resize", () => {
+        techText.update({ edgePadding: getEdgePadding() });
+    }, { passive: true });
+}
+
+// Contact form & direct email interactions
+const copyEmailBtn = document.getElementById("copy-email-btn");
+if (copyEmailBtn) {
+    const labelEl = copyEmailBtn.querySelector(".copy-btn-label");
+    let copyTimer = null;
+    copyEmailBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText("kumar.tech3005@gmail.com");
+            if (labelEl) labelEl.textContent = "COPIED";
+        } catch {
+            if (labelEl) labelEl.textContent = "COPY FAILED";
+        }
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+            if (labelEl) labelEl.textContent = "COPY";
+        }, 2000);
+    });
+}
+
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-form-status");
+if (contactForm) {
+    const nameInput = document.getElementById("contact-name");
+    const emailInput = document.getElementById("contact-email");
+    const messageInput = document.getElementById("contact-message");
+
+    const clearInvalid = (el) => el?.classList.remove("is-invalid");
+    [nameInput, emailInput, messageInput].forEach((el) => {
+        el?.addEventListener("input", () => {
+            clearInvalid(el);
+            if (contactStatus) {
+                contactStatus.textContent = "";
+                contactStatus.className = "contact-form-status";
+            }
+        });
+    });
+
+    contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = nameInput?.value.trim() || "";
+        const email = emailInput?.value.trim() || "";
+        const message = messageInput?.value.trim() || "";
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        let invalid = false;
+
+        if (!name) {
+            nameInput?.classList.add("is-invalid");
+            invalid = true;
+        }
+        if (!emailOk) {
+            emailInput?.classList.add("is-invalid");
+            invalid = true;
+        }
+        if (!message) {
+            messageInput?.classList.add("is-invalid");
+            invalid = true;
+        }
+
+        if (invalid) {
+            if (contactStatus) {
+                contactStatus.textContent = "Please fill in your name, a valid email, and a message.";
+                contactStatus.className = "contact-form-status is-error";
+            }
+            return;
+        }
+
+        const mailSubject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:kumar.tech3005@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
+        if (contactStatus) {
+            contactStatus.textContent = "Draft ready — opening your mail client.";
+            contactStatus.className = "contact-form-status is-success";
+        }
+        contactForm.reset();
+    });
+}
+
+// Mobile sandwich menu toggle
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileNavMenu = document.getElementById("mobile-nav-menu");
+if (mobileMenuBtn && mobileNavMenu) {
+    const closeMenu = () => {
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        mobileNavMenu.classList.remove("is-open");
+    };
+
+    mobileMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+        mobileNavMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    mobileNavMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!mobileNavMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener("scroll", closeMenu, { passive: true });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+    });
+}
+
 // Typewriter effect for last name
 const typewriterEl = document.querySelector('.typewriter-text');
 if (typewriterEl) {
@@ -42,8 +182,9 @@ if (typewriterEl) {
 
 import gsap from 'gsap';
 
-// Custom Cursor Logic
+// Custom Cursor Logic (pointer devices only)
 document.addEventListener('DOMContentLoaded', () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const dot = document.querySelector('.cursor-dot');
     const ring = document.querySelector('.cursor-ring');
     if (dot && ring) {

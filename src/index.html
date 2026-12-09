@@ -103,6 +103,19 @@
 </div>
 </div>
 </div>
+<!-- ── MOBILE NAV (Top Right) ── -->
+<div class="mobile-nav-wrap">
+<button aria-controls="mobile-nav-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="mobile-menu-btn" id="mobile-menu-btn" type="button">
+<span class="sandwich-line"></span>
+<span class="sandwich-line"></span>
+<span class="sandwich-line"></span>
+</button>
+<nav aria-label="Mobile navigation" class="mobile-nav-menu" id="mobile-nav-menu">
+<a class="mobile-nav-link" href="#about">About</a>
+<a class="mobile-nav-link" href="#contact">Contact</a>
+<a class="mobile-nav-cta" href="mailto:kumar.tech3005@gmail.com">Say Hello ↗</a>
+</nav>
+</div>
 </div>
 <!-- ═══════════════════════════════════════════════════
                      ABOUT SECTION (Full Viewport)
@@ -568,6 +581,79 @@
                                     </a>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<!-- ═══════════════════════════════════════════════════
+                     CONTACT SECTION (Full Viewport — revealed after Projects)
+                     ═══════════════════════════════════════════════════ -->
+<div class="contact-section" id="contact">
+<div class="contact-zone-main">
+<span class="eyebrow contact-eyebrow">// CONTACT</span>
+<div class="contact-tech-text" id="contact-tech-text"></div>
+<div class="contact-content-grid">
+<span aria-hidden="true" class="grid-cross grid-cross-tl">+</span>
+<span aria-hidden="true" class="grid-cross grid-cross-tr">+</span>
+<div class="contact-info-panel">
+<div class="contact-status-pill">
+<span class="badge-dot"></span>
+<span>READY TO SHIP</span>
+</div>
+<p class="contact-lead">
+Have an idea, product, or AI workflow in mind? Drop a note below and let's turn it into something sharp, fast, and memorable.
+</p>
+<div class="contact-direct-block">
+<span class="contact-meta-label">01 / DIRECT EMAIL</span>
+<div class="contact-email-box">
+<a class="contact-email-link" href="mailto:kumar.tech3005@gmail.com">kumar.tech3005@gmail.com</a>
+<button aria-label="Copy email address" class="contact-copy-btn" id="copy-email-btn" type="button">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span class="copy-btn-label">COPY</span>
+</button>
+</div>
+</div>
+<div class="contact-meta-footer">
+<span class="contact-meta-label">02 / CONNECT</span>
+<div class="contact-socials">
+<a aria-label="GitHub" href="https://github.com/KK-2k06" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+<span>GITHUB ↗</span>
+</a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/kishore-kumar-h30" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect height="12" width="4" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+<span>LINKEDIN ↗</span>
+</a>
+</div>
+</div>
+</div>
+<div class="contact-form-wrap">
+<form class="contact-form-card" id="contact-form" novalidate>
+<span aria-hidden="true" class="card-cross card-cross-tl">+</span>
+<span aria-hidden="true" class="card-cross card-cross-bl">+</span>
+<span aria-hidden="true" class="card-cross card-cross-br">+</span>
+<div class="contact-form-row">
+<div class="contact-field">
+<label class="contact-label" for="contact-name">01 / NAME <span class="contact-req">*</span></label>
+<input autocomplete="name" class="contact-input" id="contact-name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="contact-field">
+<label class="contact-label" for="contact-email">02 / EMAIL <span class="contact-req">*</span></label>
+<input autocomplete="email" class="contact-input" id="contact-email" name="email" placeholder="you@domain.com" required="" type="email"/>
+</div>
+</div>
+<div class="contact-field">
+<label class="contact-label" for="contact-message">03 / MESSAGE <span class="contact-req">*</span></label>
+<textarea class="contact-input contact-textarea" id="contact-message" name="message" placeholder="Tell me what we're building..." required="" rows="5"></textarea>
+</div>
+<div class="contact-form-actions">
+<p aria-live="polite" class="contact-form-status" id="contact-form-status"></p>
+<button class="contact-submit-btn" type="submit">
+<span>SEND MESSAGE</span>
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><line x1="5" x2="19" y1="19" y2="5"></line><polyline points="10 5 19 5 19 14"></polyline></svg>
+</button>
+</div>
+</form>
 </div>
 </div>
 </div>
